@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+  <div class="card detail-card">
+    <h1>{{ task.title }}</h1>
+    <p><strong>Статус:</strong> {{ task.get_status_display }}</p>
+    <p><strong>Описание:</strong> {{ task.description|default:"Описание не указано" }}</p>
+    <p><strong>Дата создания:</strong> {{ task.created_at|date:"d.m.Y H:i" }}</p>
+    <p><strong>Дата обновления:</strong> {{ task.updated_at|date:"d.m.Y H:i" }}</p>
+
+    <div class="actions-row">
+      <a class="btn" href="{% url 'tasks:update' task.pk %}">Редактировать</a>
+      <a class="btn btn--danger" href="{% url 'tasks:delete' task.pk %}">Удалить</a>
+      <a class="btn btn--secondary" href="{% url 'tasks:list' %}">К списку</a>
+    </div>
+  </div>
+{% endblock %}

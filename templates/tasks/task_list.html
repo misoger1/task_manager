@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Мои задачи{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Мои задачи</h1>
+    <a class="btn" href="{% url 'tasks:create' %}">Создать задачу</a>
+  </div>
+
+  <div class="filters">
+    <a class="filter-link {% if not current_status %}is-active{% endif %}" href="{% url 'tasks:list' %}">Все</a>
+    {% for value, label in status_choices %}
+      <a class="filter-link {% if current_status == value %}is-active{% endif %}" href="{% url 'tasks:list' %}?status={{ value }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  {% if tasks %}
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li class="card task-item">
+          <div class="task-item__main">
+            <a class="task-title" href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a>
+            <span class="badge">{{ task.get_status_display }}</span>
+            <span class="meta">Создано: {{ task.created_at|date:"d.m.Y H:i" }}</span>
+          </div>
+          <div class="task-item__actions">
+            <a class="btn btn--small" href="{% url 'tasks:detail' task.pk %}">Просмотр</a>
+            <a class="btn btn--small btn--secondary" href="{% url 'tasks:update' task.pk %}">Редактировать</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="pagination">
+        {% if page_obj.has_previous %}
+          <a class="btn btn--small" href="?page={{ page_obj.previous_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">Назад</a>
+        {% endif %}
+        <span class="pagination__info">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="btn btn--small" href="?page={{ page_obj.next_page_number }}{% if current_status %}&status={{ current_status }}{% endif %}">Вперёд</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="card empty-state">
+      <p>Задач по выбранному условию нет.</p>
+    </div>
+  {% endif %}
+{% endblock %}

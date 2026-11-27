@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f6f7fb;
+  color: #1f2937;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+.topbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 12px 0; }
+.topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-weight: 700; text-decoration: none; color: #111827; font-size: 1.1rem; }
+.nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: #374151; }
+.user-badge { font-size: 0.9rem; color: #4b5563; }
+.inline-form { display: inline; margin: 0; }
+.main-content { padding: 24px 16px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-link { padding: 6px 12px; border-radius: 6px; text-decoration: none; background: #e5e7eb; color: #111827; }
+.filter-link.is-active { background: #2563eb; color: #fff; }
+.task-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.task-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.task-title { font-weight: 600; text-decoration: none; color: #111827; margin-right: 8px; }
+.badge { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; }
+.meta { color: #6b7280; font-size: 0.85rem; margin-left: 8px; }
+.pagination { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.form-box { max-width: 560px; }
+.form-field { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+.form-field input, .form-field textarea, .form-field select {
+  padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit;
+}
+.btn {
+  display: inline-block; padding: 8px 14px; border-radius: 6px; border: none;
+  background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; font-size: 0.95rem;
+}
+.btn--small { padding: 5px 10px; font-size: 0.85rem; }
+.btn--secondary { background: #6b7280; }
+.btn--danger { background: #dc2626; }
+.btn--ghost { background: transparent; color: #374151; border: 1px solid #d1d5db; }
+.actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.alert--error, .field-error { color: #b91c1c; font-size: 0.9rem; margin-top: 4px; }
